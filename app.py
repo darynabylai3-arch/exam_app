@@ -5,6 +5,30 @@ import streamlit as st
 
 model = joblib.load("model.joblib")
 
+st.markdown(
+    """
+    <style>
+    .stAppDeployButton, [data-testid="stAppDeployButton"], [data-testid="stDeployButton"] {display: none !important;}
+    .tg-badge {
+        position: fixed; top: 10px; right: 64px; z-index: 1000000;
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 14px 6px 10px; border-radius: 999px;
+        background: linear-gradient(135deg, #2AABEE, #229ED9);
+        color: #fff !important; font-weight: 600; font-size: 14px; text-decoration: none !important;
+        box-shadow: 0 2px 8px rgba(34, 158, 217, 0.45); transition: transform .15s, box-shadow .15s;
+    }
+    .tg-badge:hover {transform: translateY(-1px); box-shadow: 0 4px 12px rgba(34, 158, 217, 0.6);}
+    .tg-badge svg {width: 20px; height: 20px; fill: #fff;}
+    @media (max-width: 480px) {.tg-badge {right: 52px; font-size: 13px; padding: 5px 10px 5px 8px;}}
+    </style>
+    <a class="tg-badge" href="https://t.me/meteoritnah" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      @meteoritnah
+    </a>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("Heart Disease Predictor")
 st.write(
     "Enter a patient's clinical measurements. The model (SVM, trained on the UCI Heart Disease "
